@@ -35,6 +35,10 @@ Open the admin icon on the home screen to test the 3 roles:
 
 Drafts are stored locally (`shared_preferences`) for now.
 
+## Branding / launch screen
+- App icon (Android `mipmap-*` and iOS `AppIcon.appiconset`), in-app logo (`AppLogo` widget in the home and admin app bars), and launch screens all use `assets/images/app_logo.png` (generated from the supplied DAMIORA artwork).
+- On launch, `SplashScreen` displays the logo with **"created by DAMIORA"** for 2.5 seconds before opening the home screen; native Android/iOS launch assets match so there is no visual flash.
+
 ## Tests
 ```powershell
 flutter test

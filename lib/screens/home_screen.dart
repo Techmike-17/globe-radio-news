@@ -5,6 +5,7 @@ import '../models/category.dart';
 import '../models/region.dart';
 import '../services/bookmark_store.dart';
 import '../services/news_service.dart';
+import '../widgets/app_logo.dart';
 import '../widgets/article_card.dart';
 import 'admin/admin_home_screen.dart';
 import 'article_detail_screen.dart';
@@ -96,7 +97,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 onChanged: (value) => setState(() => _searchQuery = value),
               )
-            : const Text('Globe Radio News'),
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: const [
+                  AppLogo(size: 34),
+                  SizedBox(width: 10),
+                  Text('Globe Radio News'),
+                ],
+              ),
         actions: [
           IconButton(
             tooltip: _isSearching ? 'Close search' : 'Search',

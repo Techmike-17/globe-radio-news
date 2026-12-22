@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../models/admin_role.dart';
 import '../../models/news_draft.dart';
 import '../../services/local_draft_store.dart';
+import '../../widgets/app_logo.dart';
 import 'draft_editor_screen.dart';
 
 class AdminHomeScreen extends StatefulWidget {
@@ -252,7 +253,14 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Admin Workspace (No Login Yet)'),
+        title: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppLogo(size: 30),
+            SizedBox(width: 10),
+            Text('Admin Workspace (No Login Yet)'),
+          ],
+        ),
         actions: [
           if (_role == AdminRole.editor)
             IconButton(tooltip: 'Create draft', onPressed: () => _openEditor(), icon: const Icon(Icons.add)),
