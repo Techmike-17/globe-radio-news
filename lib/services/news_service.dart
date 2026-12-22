@@ -49,8 +49,28 @@ class NewsService {
       regionId: 'nigeria',
     ),
     _RssSource(
+      name: 'Daily Post Nigeria',
+      url: 'https://dailypost.ng/feed/',
+      regionId: 'nigeria',
+    ),
+    _RssSource(
+      name: 'Channels TV',
+      url: 'https://www.channelstv.com/feed/',
+      regionId: 'nigeria',
+    ),
+    _RssSource(
       name: 'BBC Africa',
       url: 'https://feeds.bbci.co.uk/news/world/africa/rss.xml',
+      regionId: 'africa',
+    ),
+    _RssSource(
+      name: 'Africanews',
+      url: 'https://www.africanews.com/feed/',
+      regionId: 'africa',
+    ),
+    _RssSource(
+      name: 'France 24 Africa',
+      url: 'https://www.france24.com/en/africa/rss',
       regionId: 'africa',
     ),
     _RssSource(
@@ -61,6 +81,11 @@ class NewsService {
     _RssSource(
       name: 'BBC World',
       url: 'https://feeds.bbci.co.uk/news/world/rss.xml',
+      regionId: 'international',
+    ),
+    _RssSource(
+      name: 'France 24 World',
+      url: 'https://www.france24.com/en/world/rss',
       regionId: 'international',
     ),
   ];
@@ -214,15 +239,18 @@ class NewsService {
       return _rssSources.where((s) => s.regionId == 'nigeria').toList();
     }
     if (regionId == 'africa') {
-      return _rssSources.where((s) => s.regionId == 'africa' || s.regionId == 'international').take(2).toList();
+      return _rssSources.where((s) => s.regionId == 'africa' || s.name == 'Al Jazeera').toList();
     }
     if (regionId == 'international') {
       return _rssSources.where((s) => s.regionId == 'international').toList();
     }
-    // all: pick a balanced mix (one Nigeria, one Africa, one International)
+    // all: pick a balanced mix across the three regions
     return const [
       _RssSource(name: 'Premium Times', url: 'https://www.premiumtimesng.com/feed', regionId: 'nigeria'),
+      _RssSource(name: 'Vanguard Nigeria', url: 'https://www.vanguardngr.com/feed/', regionId: 'nigeria'),
       _RssSource(name: 'BBC Africa', url: 'https://feeds.bbci.co.uk/news/world/africa/rss.xml', regionId: 'africa'),
+      _RssSource(name: 'Africanews', url: 'https://www.africanews.com/feed/', regionId: 'africa'),
+      _RssSource(name: 'Al Jazeera', url: 'https://www.aljazeera.com/xml/rss/all.xml', regionId: 'international'),
       _RssSource(name: 'BBC World', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', regionId: 'international'),
     ];
   }

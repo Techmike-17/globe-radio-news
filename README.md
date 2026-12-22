@@ -3,7 +3,7 @@
 Flutter news app for Globe Radio with region-based news (Nigeria, Africa, International), categories (including Pan-Africanist), bookmarks, and a local mock admin workspace.
 
 ## News sources
-- **Primary:** public RSS feeds (no API key) — Premium Times, Vanguard Nigeria, BBC Africa, BBC World, Al Jazeera.
+- **Primary:** public RSS feeds (no API key) — Premium Times, Vanguard Nigeria, Daily Post Nigeria, Channels TV, BBC Africa, Africanews, France 24 Africa, Al Jazeera, BBC World, France 24 World.
 - **Secondary:** GNews API free tier (used when RSS has too few results).
 - **Offline/fallback:** local cache + clearly labeled demo/sample stories.
 
